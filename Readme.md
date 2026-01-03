@@ -70,7 +70,7 @@ A stunning, full-featured API analytics platform built with React, Node.js, Expr
 ### 1️⃣ Clone the Repository
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/Pratham-Prog861/api-usage-analytics.git
 cd api-usage-analytics
 ```
 
@@ -97,7 +97,7 @@ docker-compose ps
 
 You should see:
 
-```
+```bash
 NAME                      STATUS
 api_analytics_db          Up
 api_analytics_server      Up
