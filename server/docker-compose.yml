@@ -1,0 +1,46 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: api_analytics_db
+    environment:
+      POSTGRES_DB: api_analytics
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./src/db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - api-network
+
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: api_analytics_server
+    environment:
+      DATABASE_URL: postgresql://admin:admin123@postgres:5432/api_analytics
+      PORT: 5000
+    ports:
+      - "5000:5000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - api-network
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+volumes:
+  pgdata:
+
+networks:
+  api-network:
+    driver: bridge
